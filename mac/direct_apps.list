@@ -1,4 +1,6 @@
 # Mac 桌面端：强制直连的桌面应用进程（走 DIRECT）
+# NodeBaby 隧道自身联网必须直连，避免随业务出口回绕。
+PROCESS-NAME,NodeBabyLinkService
 PROCESS-NAME,/Applications/Jump Desktop.app/
 PROCESS-NAME,/Applications/Jump Desktop Connect.app/
 PROCESS-NAME,/Applications/爱奇艺.app/Contents/MacOS/qiyimac
