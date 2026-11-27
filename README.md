@@ -33,3 +33,9 @@
 | `mac/proxy_apps.list` | Spotify / Telegram / Steam / Surge / Music 进程 | `🚀 节点选择` |
 | `mac/direct_apps.list` | 钉钉 / 百度网盘 / 网速管家 / 剪映 / 腾讯会议 / 阿里云盘 / 115 / MindMaster 进程 | `DIRECT` |
 | `mac/reject_apps.list` | 搜狗输入法等禁止联网进程 | `REJECT` |
+
+### 3. Surge Mac 模块
+
+| 文件 | 用途 | Raw 地址 |
+|---|---|---|
+| `module/garmin-cn-mobile-headers.sgmodule` | 为 Garmin 中国站 `/gc-api/` 请求设置移动端浏览器标识。使用时需开启 Surge 的 HTTPS 解密和重写。 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/garmin-cn-mobile-headers.sgmodule` |

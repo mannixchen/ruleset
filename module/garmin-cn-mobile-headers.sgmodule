@@ -1,0 +1,13 @@
+#!name=Garmin CN Mobile Headers
+#!desc=为 Garmin 中国站 API 设置移动端请求头
+#!system=mac
+
+[Header Rewrite]
+http-request ^https://connect\.garmin\.cn/gc-api/ header-replace User-Agent "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36"
+http-request ^https://connect\.garmin\.cn/gc-api/ header-del Sec-CH-UA-Mobile
+http-request ^https://connect\.garmin\.cn/gc-api/ header-add Sec-CH-UA-Mobile ?1
+http-request ^https://connect\.garmin\.cn/gc-api/ header-del Sec-CH-UA-Platform
+http-request ^https://connect\.garmin\.cn/gc-api/ header-add Sec-CH-UA-Platform "\"Android\""
+
+[MITM]
+hostname = %APPEND% connect.garmin.cn
