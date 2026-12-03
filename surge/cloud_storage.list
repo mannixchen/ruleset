@@ -18,3 +18,6 @@ DOMAIN-SUFFIX,boxcloud.com
 # pCloud：服务与分享域名
 DOMAIN-SUFFIX,pcloud.com
 DOMAIN-SUFFIX,pcloud.link
+
+# 外网视频平台，视频流量走云盘储存策略
+DOMAIN,rex.tli.li
