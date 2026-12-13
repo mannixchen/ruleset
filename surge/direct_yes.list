@@ -15,6 +15,10 @@ DOMAIN-KEYWORD,digiwin
 DOMAIN,speedtest.im
 DOMAIN,samzhe.com
 DOMAIN-KEYWORD,local.com
+# Google 官方软件/SDK 下载 CDN（国内可高速直连，避免走代理降速）
+DOMAIN,dl.google.com
+DOMAIN,dl-ssl.google.com
+DOMAIN,redirector.gvt1.com
 
 # 本地主机后缀
 DOMAIN-SUFFIX,ip6-localhost
