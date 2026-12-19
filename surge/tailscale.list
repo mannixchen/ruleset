@@ -1,4 +1,6 @@
-# Tailscale 标准 IPv4 CGNAT 与 IPv6 ULA 网段
-# 注意：不加 no-resolve，以便走到此处的 Tailnet 域名先解析出 100.64.0.0/10 再自动命中 Tailscale 通道。
-IP-CIDR,100.64.0.0/10
-IP-CIDR6,fd7a:115c:a1e0::/48
+# Tailscale 标准 IPv4 CGNAT、IPv6 ULA 网段与 MagicDNS 域名
+# IP 网段带 no-resolve，避免排在前序位置时触发全站提前本地 DNS 解析；
+# 私有主机名别名（如 macmini）由各端私有模块或覆写通过 DOMAIN 规则显式匹配。
+DOMAIN-SUFFIX,ts.net
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR6,fd7a:115c:a1e0::/48,no-resolve
