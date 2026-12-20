@@ -4,16 +4,21 @@
 # 2) 收拢 AI 验证码 / KYC / 支付 / WebRTC 配套域名及上游未覆盖的主流非 Gemini AI 平台，避免落入漏网或触发本地中国 DNS。
 # 约束：仅放非 Google 域名，不干扰 Google / Gemini 规则与 Google 广告拦截。
 
-# Claude / Anthropic 核心域与 Cloudflare 挑战页（显式锚定在广告拦截前，防上游波动或漏网）
+# Claude / Anthropic 核心域、Artifacts 沙箱域与 Cloudflare 挑战页（显式锚定在广告拦截前，防上游波动或漏网）
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,anthropicusercontent.com
 DOMAIN,challenges.cloudflare.com
 
-# OpenAI / Claude 特性开关（Statsig Feature Flags，防止被前置广告拦截误杀）
+# OpenAI / Claude 特性开关（Statsig & GrowthBook Feature Flags，防止被前置广告拦截误杀或掉入漏网）
 DOMAIN-SUFFIX,api.statsig.com
-DOMAIN-SUFFIX,events.statsigapi.net
+DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,featureassets.org
+DOMAIN-SUFFIX,prodregistryv2.org
+DOMAIN-SUFFIX,growthbook.io
 
 # AI 验证码、第三方 SSO 登录鉴权、实名认证 (KYC)、支付反欺诈与 WebRTC 中继（保持与 AI 主站同出口）
 DOMAIN-SUFFIX,workos.com
@@ -24,6 +29,8 @@ DOMAIN-SUFFIX,arkoselabs.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
 DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,sift.com
+DOMAIN-SUFFIX,siftscience.com
 DOMAIN-SUFFIX,twilio.com
 
 # 上游 AI.list 未覆盖的主流非 Gemini AI 平台与开发工具
