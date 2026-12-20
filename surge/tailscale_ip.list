@@ -1,0 +1,7 @@
+# Tailscale 后置 IP 兜底规则（不含 no-resolve）
+# 仅放置在所有域名分流规则（AI / Google / ProxyLite / ChinaDomain）之后、ChinaCompanyIp / GEOIP,CN 之前：
+# 1. 前序所有海外/国内域名均由域名规则直接命中，不会触发提前本地 DNS 泄露；
+# 2. 任何未写死在域名白名单里、但 DNS 解析指向 100.64.0.0/10 或 fd7a:115c:a1e0::/48 的私网域名，
+#    在此自动解析并命中 Home-Tailscale / Tailscale，未来新增私网服务无需再逐个维护域名列表。
+IP-CIDR,100.64.0.0/10
+IP-CIDR6,fd7a:115c:a1e0::/48
