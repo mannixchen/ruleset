@@ -1,0 +1,36 @@
+# AI 服务前置补充与配套域名 (ai_extra.list)
+# 说明：在客户端主配置中排在广告拦截之前，绑定到 AI 服务策略组。
+# 1) 放行 OpenAI / Claude 特性开关与核心依赖，避免被广谱广告规则误杀；
+# 2) 收拢 AI 验证码 / KYC / 支付 / WebRTC 配套域名及上游未覆盖的主流 AI 平台，避免落入漏网或触发本地中国 DNS。
+# 约束：仅放非 Google 域名，不干扰 Google / Gemini 规则与 Google 广告拦截。
+
+# OpenAI / Claude 特性开关与核心依赖（防止被前置广告拦截误杀）
+DOMAIN-SUFFIX,api.statsig.com
+DOMAIN-SUFFIX,events.statsigapi.net
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,static.cloudflareinsights.com
+DOMAIN,cdn.usefathom.com
+
+# AI 验证码、实名认证 (KYC)、支付反欺诈与 WebRTC 中继（保持与 AI 主站同出口）
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,arkoselabs.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,twilio.com
+
+# 上游 AI.list 未覆盖的主流 AI 平台与开发工具
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,lmarena.ai
+DOMAIN-SUFFIX,arena.ai
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,copilot.github.com

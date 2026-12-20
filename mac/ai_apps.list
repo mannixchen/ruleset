@@ -4,3 +4,10 @@ PROCESS-NAME,claude
 PROCESS-NAME,claude-code
 PROCESS-NAME,opencode
 PROCESS-NAME,/Users/chenmingming/.local/share/claude/versions/*
+PROCESS-NAME,/Applications/ChatGPT.app/
+PROCESS-NAME,/Applications/ChatGPT Classic.app/
+PROCESS-NAME,/Applications/Codex Account Switcher.app/
+PROCESS-NAME,codex
+PROCESS-NAME,codex-code-mode-host
+PROCESS-NAME,SkyComputerUseService
+PROCESS-NAME,ChatGPT for Chrome
