@@ -1,0 +1,10 @@
+#!name=Block Parallels Update
+#!desc=Block Parallels Desktop update checks, package downloads, upgrade promos, and telemetry (macOS only)
+#!system=mac
+
+[Rule]
+DOMAIN,update.parallels.com,REJECT
+DOMAIN,download.parallels.com,REJECT
+DOMAIN,static.parallels.com,REJECT
+DOMAIN,pdfm.blist.parallels.com,REJECT
+DOMAIN,reportus.parallels.com,REJECT

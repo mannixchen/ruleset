@@ -17,7 +17,7 @@
 | Tailscale 标准地址段 | `surge/tailscale.list`。通用标准网段属于公共规则；个人 Tailnet 主机名、设备地址和网络信息留在私有配置 |
 | macOS 客户端进程 | 按设备和策略用途维护在现有 `mac/*.list` 分类中；先查 README 文件清单，不要把进程规则放入跨端域名/IP 清单 |
 | 仅在 iPhone 热点下限制 Mac 后台流量 | `module/icloud-hotspot-guard.sgmodule`，保留每条规则的热点网关条件 |
-| 通过模块单独启停的 Mac 系统更新拦截 | `module/block-mac-update.sgmodule` |
+| 通过模块单独启停的 Apple / Parallels 系统与应用更新拦截 | `module/block-mac-update.sgmodule`（macOS + iOS）、`module/block-parallels-update.sgmodule`（仅 macOS） |
 
 优先在现有文件内按服务或用途分组。规则数量增长后，只有在独立订阅/策略绑定、规则顺序、维护责任或适用范围确有区别时，才酌情拆成独立文件；拆分维度可按应用、服务类别、设备或其他稳定且易理解的边界选择，不设机械的条数门槛。保持规则入口少而清晰，避免每个应用都单独建文件。新增文件时更新 `README.md` 的用途、策略绑定和订阅地址；迁移已有公开路径时说明对订阅者的影响，并尽可能保留兼容。
 

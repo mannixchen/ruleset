@@ -35,8 +35,11 @@
 | `mac/direct_apps.list` | 钉钉 / 百度网盘 / 网速管家 / 剪映 / 腾讯会议 / 阿里云盘 / 115 / MindMaster 进程 | `DIRECT` |
 | `mac/reject_apps.list` | 搜狗输入法等禁止联网进程 | `REJECT` |
 
-### 3. Surge Mac 模块
+### 3. Surge 模块 (`module/`)
 
 | 文件 | 用途 | Raw 地址 |
 |---|---|---|
+| `module/block-mac-update.sgmodule` | 跨端（macOS + iOS）屏蔽 Apple 系统 OTA 更新检查与安装包下载（保留原路径兼容旧订阅） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/block-mac-update.sgmodule` |
+| `module/block-parallels-update.sgmodule` | 仅 macOS，屏蔽 Parallels Desktop 更新检查、安装包下载、推广页与遥测上报 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/block-parallels-update.sgmodule` |
+| `module/icloud-hotspot-guard.sgmodule` | 仅在 iPhone 热点网关 `172.20.10.1` 下拦截 Mac 后台同步大流量 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/icloud-hotspot-guard.sgmodule` |
 | `module/garmin-cn-mobile-headers.sgmodule` | 为 Garmin 中国站 `/gc-api/` 请求设置移动端浏览器标识。使用时需开启 Surge 的 HTTPS 解密和重写。 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/garmin-cn-mobile-headers.sgmodule` |
