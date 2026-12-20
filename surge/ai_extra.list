@@ -15,7 +15,9 @@ DOMAIN-SUFFIX,api.statsig.com
 DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
 
-# AI 验证码、实名认证 (KYC)、支付反欺诈与 WebRTC 中继（保持与 AI 主站同出口）
+# AI 验证码、第三方 SSO 登录鉴权、实名认证 (KYC)、支付反欺诈与 WebRTC 中继（保持与 AI 主站同出口）
+DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,authkit.app
 DOMAIN-SUFFIX,withpersona.com
 DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN-SUFFIX,arkoselabs.com
