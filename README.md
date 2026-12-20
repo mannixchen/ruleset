@@ -31,7 +31,7 @@
 | `mac/cloud_apps.list` | Google Photos / Drive / OneDrive / Dropbox / MEGA / PikPak / Box / pCloud 客户端进程 | `🏪️ 云盘储存` |
 | `mac/ai_apps.list` | Claude / Claude Code / OpenCode / ChatGPT / Codex 进程 | `🤖 AI 服务` |
 | `mac/google_apps.list` | Antigravity / Gemini 桌面端（遵循“Google 系只走谷歌服务”） | `🔍 谷歌服务` |
-| `mac/proxy_apps.list` | Spotify / Telegram / Steam / Surge / Music 进程 | `🚀 节点选择` |
+| `mac/proxy_apps.list` | Spotify / Telegram / Surge 进程 | `🚀 节点选择` |
 | `mac/direct_apps.list` | 钉钉 / 百度网盘 / 网速管家 / 剪映 / 腾讯会议 / 阿里云盘 / 115 / MindMaster 进程 | `DIRECT` |
 | `mac/reject_apps.list` | 搜狗输入法等禁止联网进程 | `REJECT` |
 

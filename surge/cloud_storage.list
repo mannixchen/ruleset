@@ -21,3 +21,6 @@ DOMAIN-SUFFIX,pcloud.link
 
 # 外网视频平台，视频流量走云盘储存策略
 DOMAIN,rex.tli.li
+
+# Steam 海外下载 CDN 兜底（国内下载源由主配置 SteamCN.list 直连免流，海外 Akamai 包走储存节点省流）
+DOMAIN,steampipe.akamaized.net
