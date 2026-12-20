@@ -35,10 +35,12 @@
 | `mac/direct_apps.list` | 钉钉 / 百度网盘 / 网速管家 / 剪映 / 腾讯会议 / 阿里云盘 / 115 / MindMaster 进程 | `DIRECT` |
 | `mac/reject_apps.list` | 搜狗输入法等禁止联网进程 | `REJECT` |
 
-### 3. Surge 模块 (`module/`)
+### 3. 客户端模块与覆写 (`module/`)
 
 | 文件 | 用途 | Raw 地址 |
 |---|---|---|
+| `module/ios-cn-adblock.sgmodule` | 仅 iOS Surge，一键合并版国产地图与购物去开屏模块（HTTPDNS 拦截 + 高德/百度地图/淘宝/京东/拼多多/闲鱼/菜鸟/美团/小红书，经 MITM 白名单审计） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/ios-cn-adblock.sgmodule` |
+| `module/ios-cn-adblock.stoverride` | 仅 iOS Stash，与上项等价的一键合并版去开屏覆写（`mitm: #!append`） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/ios-cn-adblock.stoverride` |
 | `module/block-mac-update.sgmodule` | 跨端（macOS + iOS）屏蔽 Apple 系统 OTA 更新检查与安装包下载（保留原路径兼容旧订阅） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/block-mac-update.sgmodule` |
 | `module/block-parallels-update.sgmodule` | 仅 macOS，屏蔽 Parallels Desktop 更新检查、安装包下载、推广页与遥测上报 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/block-parallels-update.sgmodule` |
 | `module/icloud-hotspot-guard.sgmodule` | 仅在 iPhone 热点网关 `172.20.10.1` 下拦截 Mac 后台同步大流量 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/icloud-hotspot-guard.sgmodule` |
