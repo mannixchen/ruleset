@@ -28,3 +28,17 @@ DOMAIN,steampipe.akamaized.net
 # IDE 插件市场静态资源 CDN（VSCode Marketplace / Open VSX：仅扩展包与图标静态文件，不含 AI 认证或推理接口，前置省流防误入 Lisa）
 DOMAIN-SUFFIX,vsassets.io
 DOMAIN-SUFFIX,open-vsx.org
+
+# Ubuntu ISO 与 apt 软件源（精确子域，既省流提速又避免 UTM ARM64 虚拟机 apt 更新消耗 LisaHost 月额）
+DOMAIN,cdimage.ubuntu.com
+DOMAIN,releases.ubuntu.com
+DOMAIN,ports.ubuntu.com
+DOMAIN,archive.ubuntu.com
+DOMAIN,security.ubuntu.com
+
+# 开源大文件 / 容器镜像层 / Python wheel 纯下载 CDN（不含登录、OAuth 或鉴权 API 主域）
+DOMAIN,objects.githubusercontent.com
+DOMAIN,release-assets.githubusercontent.com
+DOMAIN,pkg-containers.githubusercontent.com
+DOMAIN,production.cloudflare.docker.com
+DOMAIN,files.pythonhosted.org

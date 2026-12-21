@@ -17,7 +17,7 @@
 | 文件 | 用途 | 推荐策略组 | Raw 地址 |
 |---|---|---|---|
 | `surge/google_photos.list` | Google Photos 网页与专用上传 API（前置优先于通用 Google） | `🏪️ 云盘储存` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/google_photos.list` |
-| `surge/cloud_storage.list` | Google Drive / PikPak / Box / pCloud 核心域名及 IDE 插件市场静态 CDN（`vsassets.io` / `open-vsx.org`）（前置大流量例外） | `🏪️ 云盘储存` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/cloud_storage.list` |
+| `surge/cloud_storage.list` | Google Drive / PikPak / Box / pCloud 核心域名，及 IDE 插件/Ubuntu 源/开源大文件纯下载 CDN（前置大流量省流例外） | `🏪️ 云盘储存` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/cloud_storage.list` |
 | `surge/proxy_yes.list` | 自定义强制走代理的网址域名（含 Jump Desktop 云端 TCP 规则） | `🚀 节点选择` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/proxy_yes.list` |
 | `surge/ai_extra.list` | AI 前置补充（OpenAI/Claude 特性开关防广告误杀、KYC/验证码/支付配套及上游未覆盖 AI 平台，需置于广告拦截前） | `🤖 AI 服务` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/ai_extra.list` |
 | `surge/tailscale.list` | Tailscale 标准 IPv4 (`100.64.0.0/10`) 与 IPv6 (`fd7a:115c:a1e0::/48`) 网段 | `Home-Tailscale` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/tailscale.list` |
