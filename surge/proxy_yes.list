@@ -5,16 +5,15 @@
 DOMAIN-SUFFIX,1point3acres.com
 DOMAIN-SUFFIX,1lou.me
 DOMAIN-SUFFIX,86gamestore.com
-DOMAIN-KEYWORD,v2ex.co
+DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,v2ex.co
 
 # 开发、工具与文档
 AND,((DOMAIN-SUFFIX,jumpdesktop.com), (PROTOCOL,TCP))
 DOMAIN-SUFFIX,element-plus.org
 DOMAIN-KEYWORD,algolia
-DOMAIN-KEYWORD,nssurge.com
-DOMAIN-KEYWORD,surge
-DOMAIN-KEYWORD,appsliced.co
-DOMAIN-KEYWORD,libgen.is
-DOMAIN-KEYWORD,1x.com
-DOMAIN-KEYWORD,ip.istatmenus.app
-DOMAIN,plus.younoyes.com
+DOMAIN-SUFFIX,nssurge.com
+DOMAIN-SUFFIX,appsliced.co
+DOMAIN-SUFFIX,libgen.is
+DOMAIN-SUFFIX,1x.com
+DOMAIN,ip.istatmenus.app

@@ -2,11 +2,7 @@
 # 注意：不包含策略列；不包含 100.64.0.0/10，避免覆盖 Tailscale CGNAT 网段。
 
 # 个人常用直连与服务域名
-# Apple / 云上贵州与中国联通 iCloud 存储节点 (境内专有存储，必须强制直连，防广告误杀与代理超时)
 DOMAIN-SUFFIX,convection.cn
-DOMAIN-SUFFIX,yundu.lol
-DOMAIN-SUFFIX,totokens.cc
-DOMAIN-SUFFIX,yostoken.top
 DOMAIN-SUFFIX,aliyun.com
 DOMAIN-SUFFIX,icanhazip.com
 DOMAIN-SUFFIX,checkip.amazonaws.com
@@ -14,7 +10,6 @@ DOMAIN,athena-web.dev
 DOMAIN-KEYWORD,digiwin
 DOMAIN,speedtest.im
 DOMAIN,samzhe.com
-DOMAIN-KEYWORD,local.com
 # Google 官方软件/SDK 下载 CDN（国内可高速直连，避免走代理降速）
 DOMAIN,dl.google.com
 DOMAIN,dl-ssl.google.com
@@ -57,4 +52,3 @@ IP-CIDR,224.0.0.0/4,no-resolve
 IP-CIDR6,::1/128,no-resolve
 IP-CIDR6,fc00::/7,no-resolve
 IP-CIDR6,fe80::/10,no-resolve
-IP-CIDR6,fd00::/8,no-resolve
