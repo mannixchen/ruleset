@@ -23,10 +23,18 @@ DOMAIN-SUFFIX,prodregistryv2.org
 DOMAIN-SUFFIX,beyondwickedmapping.org
 DOMAIN-SUFFIX,growthbook.io
 
-# OpenAI 网络清单中的辅助端点。SendGrid 链接和 Datadog RUM 为多服务共用，其他应用访问这些地址也会匹配。
+# Claude / OpenAI 辅助端点、邮件追踪链接、前端遥测与客服组件（多服务共用，其他应用访问这些地址也会匹配，前置防 Split-IP 与广告误杀）
 # https://help.openai.com/en/articles/9247338
 DOMAIN-SUFFIX,ct.sendgrid.net
-DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN-SUFFIX,customeriomail.com
+DOMAIN-SUFFIX,customer.io
+DOMAIN-SUFFIX,intercom-mail.com
+DOMAIN-SUFFIX,browser-intake-datadoghq.com
+DOMAIN-SUFFIX,datadoghq.com
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,sentry-cdn.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN,workos.imgix.net
 
 # AI 验证码、第三方 SSO 登录鉴权、实名认证 (KYC)、支付反欺诈与 WebRTC 中继（保持与 AI 主站同出口）
