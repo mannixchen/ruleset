@@ -16,6 +16,7 @@
 
 | 文件 | 用途 | 推荐策略组 | Raw 地址 |
 |---|---|---|---|
+| `surge/google_auth.list` | Google 核心登录与 OAuth 会话同步域（置前于 `YouTube.list`，防 `accounts.youtube.com` 分裂） | `🔍 谷歌服务` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/google_auth.list` |
 | `surge/google_photos.list` | Google Photos 网页与专用上传 API（前置优先于通用 Google） | `🏪️ 云盘储存` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/google_photos.list` |
 | `surge/cloud_storage.list` | Google Drive / PikPak / Box / pCloud 核心域名，及 IDE 插件/Ubuntu 源/开源大文件纯下载 CDN（前置大流量省流例外） | `🏪️ 云盘储存` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/cloud_storage.list` |
 | `surge/proxy_yes.list` | 自定义强制走代理的网址域名（含 Jump Desktop 云端 TCP 规则） | `🚀 节点选择` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/proxy_yes.list` |

@@ -11,27 +11,46 @@ DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,anthropicusercontent.com
 DOMAIN,challenges.cloudflare.com
+DOMAIN,turnstile.cloudflare.com
 
 # OpenAI / Claude 特性开关（Statsig & GrowthBook Feature Flags，防止被前置广告拦截误杀或掉入漏网）
-DOMAIN-SUFFIX,api.statsig.com
+DOMAIN-SUFFIX,statsig.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,featureassets.org
 DOMAIN-SUFFIX,prodregistryv2.org
+DOMAIN-SUFFIX,beyondwickedmapping.org
 DOMAIN-SUFFIX,growthbook.io
 
 # AI 验证码、第三方 SSO 登录鉴权、实名认证 (KYC)、支付反欺诈与 WebRTC 中继（保持与 AI 主站同出口）
 DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,workoscdn.com
 DOMAIN-SUFFIX,authkit.app
+DOMAIN-SUFFIX,clerk.com
+DOMAIN-SUFFIX,clerk.dev
+DOMAIN-SUFFIX,clerk.accounts.dev
+DOMAIN-SUFFIX,stytch.com
 DOMAIN-SUFFIX,withpersona.com
 DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN-SUFFIX,arkoselabs.com
+DOMAIN-SUFFIX,funcaptcha.com
+DOMAIN-SUFFIX,fpjs.io
+DOMAIN-SUFFIX,fpcdn.io
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
 DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,link.com
+DOMAIN-SUFFIX,paddle.com
+DOMAIN-SUFFIX,paddlejs.com
+DOMAIN-SUFFIX,lemonsqueezy.com
+DOMAIN-SUFFIX,cardinalcommerce.com
 DOMAIN-SUFFIX,sift.com
 DOMAIN-SUFFIX,siftscience.com
 DOMAIN-SUFFIX,twilio.com
+DOMAIN-SUFFIX,livekit.cloud
+DOMAIN-SUFFIX,livekit.io
+DOMAIN-SUFFIX,daily.co
+DOMAIN-SUFFIX,vusercontent.net
 
 # 上游 AI.list 未覆盖的主流非 Gemini AI 平台与开发工具
 DOMAIN-SUFFIX,openrouter.ai
@@ -61,6 +80,36 @@ DOMAIN-SUFFIX,elevenlabs.io
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN,copilot.github.com
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,lovable.app
+DOMAIN-SUFFIX,replit.com
+DOMAIN-SUFFIX,cognition.ai
+DOMAIN-SUFFIX,factory.ai
+DOMAIN-SUFFIX,ampcode.com
+DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,cline.bot
+DOMAIN-SUFFIX,roo.dev
+DOMAIN-SUFFIX,kilo.ai
+DOMAIN-SUFFIX,exa.ai
+DOMAIN-SUFFIX,cerebras.ai
+DOMAIN-SUFFIX,sambanova.ai
+DOMAIN-SUFFIX,fal.ai
+DOMAIN-SUFFIX,fal.media
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,pika.art
+DOMAIN-SUFFIX,blackforestlabs.ai
+DOMAIN-SUFFIX,bfl.ai
+DOMAIN-SUFFIX,heygen.com
+DOMAIN-SUFFIX,gamma.app
+DOMAIN-SUFFIX,napkin.ai
+DOMAIN-SUFFIX,genspark.ai
+DOMAIN-SUFFIX,felo.ai
+DOMAIN-SUFFIX,you.com
+DOMAIN-SUFFIX,phind.com

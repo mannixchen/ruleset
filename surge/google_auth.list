@@ -1,0 +1,4 @@
+# Google 核心登录与 OAuth 会话同步域（须置于 YouTube.list 之前，绑定「🔍 谷歌服务」）
+# 防止登录 Google 时后台同步 accounts.youtube.com/accounts/SetSID 被 YouTube.list 截胡到 S801 引发 Split-IP。
+DOMAIN,accounts.google.com
+DOMAIN,accounts.youtube.com
