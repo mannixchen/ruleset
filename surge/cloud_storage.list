@@ -24,3 +24,7 @@ DOMAIN,rex.tli.li
 
 # Steam 海外下载 CDN 兜底（国内下载源由主配置 SteamCN.list 直连免流，海外 Akamai 包走储存节点省流）
 DOMAIN,steampipe.akamaized.net
+
+# IDE 插件市场静态资源 CDN（VSCode Marketplace / Open VSX：仅扩展包与图标静态文件，不含 AI 认证或推理接口，前置省流防误入 Lisa）
+DOMAIN-SUFFIX,vsassets.io
+DOMAIN-SUFFIX,open-vsx.org

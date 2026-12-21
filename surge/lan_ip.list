@@ -1,0 +1,14 @@
+# 标准私有局域网、回环与链路本地网段（全量 no-resolve，不含 100.64.0.0/10 Tailscale CGNAT）
+# 须在客户端主配置 [Rule] 顶部、排在 tailscale.list 之后且先于 mac/*_apps.list，
+# 防止 AI / Google / 网盘桌面进程将本地内网探测误送至海外代理（direct_yes.list 内旧段保留以兼容其他订阅端）。
+IP-CIDR,0.0.0.0/8,no-resolve
+IP-CIDR,10.0.0.0/8,no-resolve
+IP-CIDR,127.0.0.0/8,no-resolve
+IP-CIDR,169.254.0.0/16,no-resolve
+IP-CIDR,172.16.0.0/12,no-resolve
+IP-CIDR,192.168.0.0/16,no-resolve
+IP-CIDR,198.18.0.0/16,no-resolve
+IP-CIDR,224.0.0.0/4,no-resolve
+IP-CIDR6,::1/128,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
+IP-CIDR6,fe80::/10,no-resolve
