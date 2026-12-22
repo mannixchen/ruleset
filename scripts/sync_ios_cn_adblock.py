@@ -210,6 +210,22 @@ STRIPPED_MITM_HOSTS = {
     "poi.map.xiaojukeji.com",
 }
 
+# Local protocol-downgrade guard rules appended during sync so Apps cannot bypass
+# MITM via custom non-HTTP/TLS TCP sockets or UDP/QUIC.
+EXTRA_SURGE_RULES: list[tuple[str, list[str]]] = [
+    (
+        "京东私有长连/QUIC降级（强制回落标准 HTTPS 使去开屏生效）",
+        [
+            "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT",
+            "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT",
+        ],
+    ),
+]
+
+EXTRA_STASH_RULES: list[str] = [
+    "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT",
+]
+
 SURGE_SECTIONS = ("Rule", "URL Rewrite", "Header Rewrite", "Body Rewrite", "Map Local", "Script", "MITM")
 
 
@@ -378,6 +394,13 @@ def build_sgmodule(
             if out_lines:
                 merged[sec].append((name, out_lines))
 
+    for extra_name, extra_items in EXTRA_SURGE_RULES:
+        deduped = [r for r in extra_items if r not in seen_lines["Rule"]]
+        for r in deduped:
+            seen_lines["Rule"].add(r)
+        if deduped:
+            merged["Rule"].append((extra_name, deduped))
+
     lines: list[str] = [
         f"#!name={MODULE_NAME}",
         f"#!desc={MODULE_DESC_SURGE}",
@@ -486,6 +509,11 @@ def build_stoverride(
             if key not in seen_scripts:
                 seen_scripts.add(key)
                 scripts.append(entry)
+
+    for r in EXTRA_STASH_RULES:
+        if r not in seen_rules:
+            seen_rules.add(r)
+            rules.append(r)
 
     doc: dict[str, Any] = {
         "name": MODULE_NAME,

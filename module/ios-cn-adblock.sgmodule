@@ -536,6 +536,9 @@ DOMAIN-KEYWORD,iyes.youku.com,REJECT
 AND,((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)),REJECT
 # --- 微信公众号 ---
 DOMAIN-SUFFIX,wxs.qq.com,REJECT,pre-matching
+# --- 京东私有长连/QUIC降级（强制回落标准 HTTPS 使去开屏生效） ---
+AND,((DOMAIN,api.m.jd.com),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT
+AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT
 
 [URL Rewrite]
 # --- HTTPDNS 拦截器 ---
