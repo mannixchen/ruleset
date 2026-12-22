@@ -1,0 +1,19 @@
+# 美区高敏运营商门户与 Wi-Fi Calling (us_carrier.list)
+# 说明：在客户端主配置中排在广告拦截之前，外层加 no-resolve，绑定到独立高纯净美区通信策略组。
+# 1) 收拢 Ultra Mobile 官网、激活短链及配套 reCAPTCHA 镜像域，避免与主站产生 Split-IP 或被广告拦截误杀；
+# 2) 精准匹配美国 T-Mobile / Ultra Wi-Fi Calling ePDG（mnc260/mnc240.mcc310）与官方网段，不覆盖全量 3gppnetwork.org 以免影响国内 mcc460 手机卡。
+
+# Ultra Mobile 官网、激活短链与账号门户
+DOMAIN-SUFFIX,ultramobile.com
+DOMAIN-SUFFIX,ultra.me
+
+# 核实上游 Google.list 未覆盖的 reCAPTCHA 镜像域（避免人机验证落入漏网/机场节点造成 Split-IP）
+DOMAIN-SUFFIX,recaptcha.net
+
+# T-Mobile 底层服务与精准美区 ePDG（仅 US mcc310，不碰国内 mcc460）
+DOMAIN-SUFFIX,mnc260.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,mnc240.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,t-mobile.com
+DOMAIN-SUFFIX,tmobile.com
+IP-CIDR,208.54.0.0/16,no-resolve
+IP-CIDR,66.94.0.0/19,no-resolve
