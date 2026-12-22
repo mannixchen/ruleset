@@ -2,3 +2,6 @@
 DOMAIN-SUFFIX,d.meituan.net
 DOMAIN,analytics.wondershare.cc
 DOMAIN,pc-api.wondershare.cc
+# Apple iCloud Private Relay 官方 Canary 域名（阻断后系统自动禁用专用代理防 Split-IP，不影响正常 iCloud）
+DOMAIN,mask.icloud.com
+DOMAIN,mask-h2.icloud.com

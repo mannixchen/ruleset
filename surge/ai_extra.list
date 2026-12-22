@@ -7,9 +7,15 @@
 # Claude / Anthropic 核心域、Artifacts 沙箱域与 Cloudflare 挑战页（显式锚定在广告拦截前，防上游波动或漏网）
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN-SUFFIX,anthropicusercontent.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,sora.com
 DOMAIN,challenges.cloudflare.com
 DOMAIN,turnstile.cloudflare.com
 
