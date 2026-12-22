@@ -536,6 +536,9 @@ DOMAIN-KEYWORD,iyes.youku.com,REJECT
 AND,((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)),REJECT
 # --- 微信公众号 ---
 DOMAIN-SUFFIX,wxs.qq.com,REJECT,pre-matching
+# --- 去广告误杀豁免（留在去广告模块内，不污染正常分流 direct_yes.list） ---
+DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
+DOMAIN-SUFFIX,alibabachengdun.net,DIRECT
 # --- 京东私有长连/QUIC降级（强制秒退回标准 HTTPS，用 REJECT-NO-DROP 防误升 DROP 卡顿） ---
 AND,((DOMAIN,api.m.jd.com),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
 AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT-NO-DROP

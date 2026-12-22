@@ -521,6 +521,8 @@ rules:
 - DOMAIN-KEYWORD,iyes.youku.com,REJECT
 - AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
 - DOMAIN-SUFFIX,wxs.qq.com,REJECT
+- DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
+- DOMAIN-SUFFIX,alibabachengdun.net,DIRECT
 - AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT
 http:
   mitm: #!append

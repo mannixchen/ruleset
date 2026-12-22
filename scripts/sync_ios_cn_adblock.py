@@ -217,6 +217,14 @@ STRIPPED_MITM_HOSTS = {
 # failing fast back to standard HTTPS).
 EXTRA_SURGE_RULES: list[tuple[str, list[str]]] = [
     (
+        "去广告误杀豁免（留在去广告模块内，不污染正常分流 direct_yes.list）",
+        [
+            # adblockloonlite.list 误杀阿里橙盾风控签名网关并触发 REJECT-DROP，导致高德打车等页面提示「网络不畅」
+            "DOMAIN-SUFFIX,alibabachengdun.com,DIRECT",
+            "DOMAIN-SUFFIX,alibabachengdun.net,DIRECT",
+        ],
+    ),
+    (
         "京东私有长连/QUIC降级（强制秒退回标准 HTTPS，用 REJECT-NO-DROP 防误升 DROP 卡顿）",
         [
             "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP",
@@ -226,6 +234,8 @@ EXTRA_SURGE_RULES: list[tuple[str, list[str]]] = [
 ]
 
 EXTRA_STASH_RULES: list[str] = [
+    "DOMAIN-SUFFIX,alibabachengdun.com,DIRECT",
+    "DOMAIN-SUFFIX,alibabachengdun.net,DIRECT",
     "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT",
 ]
 
