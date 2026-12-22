@@ -12,6 +12,9 @@ DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN-SUFFIX,anthropicusercontent.com
+# Anthropic 官方固定入站 IPv4 段（https://platform.claude.com/docs/en/api/ip-addresses，防内置 DoH / 数字 IP 直连绕过 Fake-IP）
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaiusercontent.com
