@@ -202,6 +202,14 @@ FORBIDDEN_MITM_EXACT = {
     "*.163.com",
 }
 
+# Known cert-pinned hosts that break core App functionality under Surge iOS MITM
+# (silently stripped from both MITM and rewrite/script entries during sync).
+STRIPPED_MITM_HOSTS = {
+    # DiDi v8.1.2 enforces strict cert pinning on POI address search; Kelee's
+    # toggles? rootca_pin bypass exceeds Surge's 1 MiB body-rewrite limit.
+    "poi.map.xiaojukeji.com",
+}
+
 SURGE_SECTIONS = ("Rule", "URL Rewrite", "Header Rewrite", "Body Rewrite", "Map Local", "Script", "MITM")
 
 
@@ -253,6 +261,12 @@ def validate_rule_against_ai_extra(rule: str, ai_domains: list[str], source_name
             )
 
 
+def mentions_stripped_host(text: str) -> bool:
+    # Match both literal `poi.map.xiaojukeji.com` and regex-escaped `poi\.map\.xiaojukeji\.com`
+    normalized = text.replace("\\.", ".").lower()
+    return any(h in normalized for h in STRIPPED_MITM_HOSTS)
+
+
 def parse_sgmodule(text: str, source_name: str) -> dict[str, list[str]]:
     sections: dict[str, list[str]] = {k: [] for k in SURGE_SECTIONS}
     current: str | None = None
@@ -275,9 +289,13 @@ def parse_sgmodule(text: str, source_name: str) -> dict[str, list[str]]:
                 for h in val.split(","):
                     host = h.strip()
                     if host:
+                        if host.lower() in STRIPPED_MITM_HOSTS:
+                            continue
                         validate_mitm_host(host, source_name)
                         sections["MITM"].append(host)
         else:
+            if current != "Rule" and mentions_stripped_host(line):
+                continue
             sections[current].append(line)
     return sections
 
@@ -413,18 +431,24 @@ def build_stoverride(
         http = data.get("http") or {}
         for h in http.get("mitm") or []:
             hs = str(h).strip()
+            if hs and hs.lower() in STRIPPED_MITM_HOSTS:
+                continue
             if hs and hs.lower() not in seen_mitm:
                 seen_mitm.add(hs.lower())
                 mitm.append(hs)
 
         for rw in http.get("url-rewrite") or []:
             rws = str(rw).strip()
+            if rws and mentions_stripped_host(rws):
+                continue
             if rws and rws not in seen_url_rewrites:
                 seen_url_rewrites.add(rws)
                 url_rewrites.append(rws)
 
         for br in http.get("body-rewrite") or []:
             key = yaml.safe_dump(br, sort_keys=True, allow_unicode=True)
+            if mentions_stripped_host(key):
+                continue
             if key not in seen_body_rewrites:
                 seen_body_rewrites.add(key)
                 body_rewrites.append(br)
