@@ -4,8 +4,6 @@
 # 个人常用直连与服务域名
 DOMAIN-SUFFIX,convection.cn
 DOMAIN-SUFFIX,aliyun.com
-DOMAIN-SUFFIX,icanhazip.com
-DOMAIN-SUFFIX,checkip.amazonaws.com
 DOMAIN,athena-web.dev
 DOMAIN-KEYWORD,digiwin
 DOMAIN,speedtest.im
