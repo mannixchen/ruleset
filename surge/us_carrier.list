@@ -24,3 +24,8 @@ DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,vantivcnp.com
 DOMAIN-SUFFIX,optimizely.com
 DOMAIN-SUFFIX,versaconnects.io
+
+# Talkatone 美区 VoIP 通信（防与 hCaptcha / Google 登录分裂出口）
+DOMAIN-SUFFIX,talkatone.com
+DOMAIN-SUFFIX,tktn.be
+DOMAIN-SUFFIX,tktn.at

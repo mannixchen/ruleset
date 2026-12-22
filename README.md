@@ -21,7 +21,7 @@
 | `surge/cloud_storage.list` | Google Drive / PikPak / Box / pCloud 核心域名，及 IDE 插件/Ubuntu 源/开源大文件纯下载 CDN（前置大流量省流例外） | `🏪️ 云盘储存` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/cloud_storage.list` |
 | `surge/proxy_yes.list` | 自定义强制走代理的网址域名（含 Jump Desktop 云端 TCP 规则） | `🚀 节点选择` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/proxy_yes.list` |
 | `surge/ai_extra.list` | AI 前置补充（OpenAI/Claude 特性开关防广告误杀、KYC/验证码/支付配套及上游未覆盖 AI 平台，需置于广告拦截前） | `🤖 AI 服务` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/ai_extra.list` |
-| `surge/us_carrier.list` | 美区高敏运营商门户与精准 Wi-Fi Calling ePDG（Ultra Mobile / T-Mobile `mcc310`，置前于广告拦截且外层加 `no-resolve`，不碰国内 `mcc460`） | `📱 美区通信` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/us_carrier.list` |
+| `surge/us_carrier.list` | 美区高敏运营商门户、精准 Wi-Fi Calling ePDG 与 VoIP 通信（Ultra Mobile / T-Mobile `mcc310` / Talkatone，置前于广告拦截且外层加 `no-resolve`，不碰国内 `mcc460`） | `📱 美区通信` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/us_carrier.list` |
 | `surge/tailscale.list` | Tailscale 标准 IPv4 (`100.64.0.0/10`) 与 IPv6 (`fd7a:115c:a1e0::/48`) 网段 | `Home-Tailscale` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/tailscale.list` |
 | `surge/lan_ip.list` | 标准私有局域网、回环与链路本地网段（全量 `no-resolve`，置顶于应用进程规则前且位于 `tailscale.list` 之后） | `DIRECT` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/lan_ip.list` |
 | `surge/direct_yes.list` | 自定义强制直连的网址、路由器管理域名与局域网保留网段 | `DIRECT` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/direct_yes.list` |
