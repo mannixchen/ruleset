@@ -18,11 +18,12 @@ DOMAIN-SUFFIX,tmobile.com
 IP-CIDR,208.54.0.0/16,no-resolve
 IP-CIDR,66.94.0.0/19,no-resolve
 
-# 实测激活页调用的 PCI 支付反欺诈、特性开关与官方 Foxbot 在线客服域（防与主站形成 Split-IP）
+# 实测激活页与账号后台调用的 PCI 支付反欺诈、特性开关与官方 Foxbot 在线客服域（防与主站形成 Split-IP）
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,vantivcnp.com
 DOMAIN-SUFFIX,optimizely.com
+DOMAIN-SUFFIX,launchdarkly.com
 DOMAIN-SUFFIX,versaconnects.io
 
 # Talkatone 美区 VoIP 通信（防与 hCaptcha / Google 登录分裂出口）
