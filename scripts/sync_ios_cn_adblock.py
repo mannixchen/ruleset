@@ -212,12 +212,15 @@ STRIPPED_MITM_HOSTS = {
 
 # Local protocol-downgrade guard rules appended during sync so Apps cannot bypass
 # MITM via custom non-HTTP/TLS TCP sockets or UDP/QUIC.
+# Use REJECT-NO-DROP so Surge never auto-upgrades api.m.jd.com to REJECT-DROP
+# (which would make JD's private socket hang waiting for TCP timeout instead of
+# failing fast back to standard HTTPS).
 EXTRA_SURGE_RULES: list[tuple[str, list[str]]] = [
     (
-        "京东私有长连/QUIC降级（强制回落标准 HTTPS 使去开屏生效）",
+        "京东私有长连/QUIC降级（强制秒退回标准 HTTPS，用 REJECT-NO-DROP 防误升 DROP 卡顿）",
         [
-            "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT",
-            "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT",
+            "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP",
+            "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT-NO-DROP",
         ],
     ),
 ]
