@@ -68,9 +68,11 @@ DOMAIN-SUFFIX,cardinalcommerce.com
 DOMAIN-SUFFIX,sift.com
 DOMAIN-SUFFIX,siftscience.com
 DOMAIN-SUFFIX,twilio.com
-# Cloudflare Realtime 的共享 STUN/TURN 端点，其他应用使用相同端点时也会匹配。
+# Cloudflare Realtime 的共享 STUN/TURN 端点（含数字 Anycast IP，防绕过 DNS 落入 Cloudflare.list），其他应用使用相同端点时也会匹配。
 DOMAIN,stun.cloudflare.com
 DOMAIN,turn.cloudflare.com
+IP-CIDR,162.159.207.0/32,no-resolve
+IP-CIDR,141.101.90.1/32,no-resolve
 DOMAIN-SUFFIX,livekit.cloud
 DOMAIN-SUFFIX,livekit.io
 DOMAIN-SUFFIX,daily.co
