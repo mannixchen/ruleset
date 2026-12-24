@@ -27,10 +27,10 @@ MODULE_NAME = "iOS 国产 App 去开屏合集"
 MODULE_DESC_SURGE = (
     "仅限 iOS 启用（GitHub Actions 每日自动同步上游并经安全护栏审计：HTTPDNS/广告平台底座 + "
     "高德/百度地图/滴滴/12306/航旅纵横/去哪儿/淘宝/京东/拼多多/闲鱼/菜鸟/美团/盒马/瑞幸/麦当劳/"
-    "小红书/微信公众号/知乎/百度网盘/阿里云盘/中国联通/中国电信；严禁与海外 AI/Google/网银 MITM 混用）"
+    "小红书/微信公众号/知乎/百度网盘/阿里云盘/中国联通；严禁与海外 AI/Google/网银 MITM 混用）"
 )
 MODULE_DESC_STASH = (
-    "GitHub Actions 每日自动同步上游并经 MITM 安全白名单审计（24 项国产 App 去开屏与广告平台底座）"
+    "GitHub Actions 每日自动同步上游并经 MITM 安全白名单审计（23 项国产 App 去开屏与广告平台底座）"
 )
 
 # Ordered source list: base blockers first, then audited single-App modules.
@@ -149,12 +149,6 @@ SOURCES: list[tuple[str, str, str]] = [
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partA/AlibabaCloudDrive.sgmodule",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/split/partA/AlibabaCloudDrive.stoverride",
     ),
-    # --- 运营商 (1 上游 + 1 本地精选清洗) ---
-    (
-        "中国电信",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partZ/ChinaTelecom.sgmodule",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/split/partZ/ChinaTelecom.stoverride",
-    ),
 ]
 
 # Locally curated & audited entries (still pass through all MITM and ai_extra validators).
@@ -192,18 +186,6 @@ http:
     - '(?i)^https?://m\\.client\\.10010\\.com/uniAdmsInterface/(getHomePageAd|getWelcomeAd) - reject-200'
     - '(?i)^https?://m\\.client\\.10010\\.com/mobileserviceimportant/customer/querySmartServicekhd\\.htm - reject-dict'
     - '(?i)^https?://m\\.client\\.10010\\.com/clientIndex/api/v1/index/queryIndexExclusiveOffers - reject-dict'
-""",
-    ),
-    (
-        "中国电信（临时 MITM 抓包探针）",
-        """[MITM]
-hostname = %APPEND% appgoadhd.189.cn, appgoadsz.189.cn, appupdates.189.cn
-""",
-        """http:
-  mitm:
-    - "appgoadhd.189.cn"
-    - "appgoadsz.189.cn"
-    - "appupdates.189.cn"
 """,
     ),
 ]

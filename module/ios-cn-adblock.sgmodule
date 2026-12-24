@@ -1,5 +1,5 @@
 #!name=iOS 国产 App 去开屏合集
-#!desc=仅限 iOS 启用（GitHub Actions 每日自动同步上游并经安全护栏审计：HTTPDNS/广告平台底座 + 高德/百度地图/滴滴/12306/航旅纵横/去哪儿/淘宝/京东/拼多多/闲鱼/菜鸟/美团/盒马/瑞幸/麦当劳/小红书/微信公众号/知乎/百度网盘/阿里云盘/中国联通/中国电信；严禁与海外 AI/Google/网银 MITM 混用）
+#!desc=仅限 iOS 启用（GitHub Actions 每日自动同步上游并经安全护栏审计：HTTPDNS/广告平台底座 + 高德/百度地图/滴滴/12306/航旅纵横/去哪儿/淘宝/京东/拼多多/闲鱼/菜鸟/美团/盒马/瑞幸/麦当劳/小红书/微信公众号/知乎/百度网盘/阿里云盘/中国联通；严禁与海外 AI/Google/网银 MITM 混用）
 #!system=ios
 
 [Rule]
@@ -536,13 +536,6 @@ DOMAIN-KEYWORD,iyes.youku.com,REJECT
 AND,((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)),REJECT
 # --- 微信公众号 ---
 DOMAIN-SUFFIX,wxs.qq.com,REJECT,pre-matching
-# --- 中国电信 ---
-DOMAIN,ad.21cn.com,REJECT
-DOMAIN,ad.k.21cn.com,REJECT
-DOMAIN,admarket.21cn.com,REJECT
-DOMAIN,adshows.21cn.com,REJECT
-IP-CIDR,122.229.8.47/32,REJECT,no-resolve
-IP-CIDR,122.229.29.89/32,REJECT,no-resolve
 # --- 中国联通（精选清洗） ---
 DOMAIN-SUFFIX,ad.10010.com,REJECT
 DOMAIN-SUFFIX,smartad.10010.com,REJECT
@@ -580,8 +573,6 @@ AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT-NO-DROP
 (?i)^https://capi\.lkcoffee\.com/resource/core/v2/homepage/homePageCoffeeList _ reject
 (?i)^https://capi\.lkcoffee\.com/resource/m/eorder/product/popAppTagProductList _ reject
 (?i)^https://capi\.lkcoffee\.com/resource/m/sys/app/adposNew _ reject
-# --- 中国电信 ---
-^https?:\/\/cloud\.189\.cn\/include\/splash\/ - reject
 
 [Body Rewrite]
 # --- 高德地图 ---
@@ -864,8 +855,6 @@ http-response-jq (?i)^https://pan\.baidu\.com/feed/kingkongdistrict\? '.data.dat
 # --- 阿里云盘 ---
 ^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# --- 中国电信 ---
-^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation data-type=tiny-gif status-code=200
 # --- 中国联通（精选清洗） ---
 (?i)^https?://m\.client\.10010\.com/mobileService/customer/accountListData\.htm data-type=text data="{\"imgIndex\":\"0\",\"adv\":{\"startup_adv\":{\"advCntList\":[],\"buttonList\":[]}},\"respCode\":\"0000\"}" status-code=200 header="Content-Type:application/json"
 (?i)^https?://m\.client\.10010\.com/mobileService/(activity|customer)/(get_client_adv|get_startadv) data-type=tiny-gif status-code=200
@@ -919,4 +908,4 @@ http-response-jq (?i)^https://pan\.baidu\.com/feed/kingkongdistrict\? '.data.dat
 阿里云盘_2 = type=http-response, pattern=^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, ad.12306.cn, mobile.12306.cn, 114.115.217.129, home.umetrip.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, api.pinduoduo.com, m.pinduoduo.net, acs.m.goofish.com, g-acs.m.goofish.com, cn-acs.m.cainiao.com, amdc.m.taobao.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, acs-m.freshippo.com, capi.lkcoffee.com, api.mcd.cn, ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, mp.weixin.qq.com, m-cloud.zhihu.com, api.zhihu.com, www.zhihu.com, page-info.zhihu.com, zhida.zhihu.com, pan.baidu.com, api.alipan.com, member.alipan.com, cloud.189.cn, zt-app.go189.cn, m.client.10010.com, appgoadhd.189.cn, appgoadsz.189.cn, appupdates.189.cn
+hostname = %APPEND% appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, ad.12306.cn, mobile.12306.cn, 114.115.217.129, home.umetrip.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, api.pinduoduo.com, m.pinduoduo.net, acs.m.goofish.com, g-acs.m.goofish.com, cn-acs.m.cainiao.com, amdc.m.taobao.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, acs-m.freshippo.com, capi.lkcoffee.com, api.mcd.cn, ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, mp.weixin.qq.com, m-cloud.zhihu.com, api.zhihu.com, www.zhihu.com, page-info.zhihu.com, zhida.zhihu.com, pan.baidu.com, api.alipan.com, member.alipan.com, m.client.10010.com
