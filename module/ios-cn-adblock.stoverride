@@ -603,6 +603,9 @@ http:
   - cloud.189.cn
   - zt-app.go189.cn
   - m.client.10010.com
+  - appgoadhd.189.cn
+  - appgoadsz.189.cn
+  - appupdates.189.cn
   url-rewrite:
   - (?i)^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ - reject-dict
   - (?i)^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp - reject

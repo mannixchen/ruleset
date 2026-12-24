@@ -194,6 +194,18 @@ http:
     - '(?i)^https?://m\\.client\\.10010\\.com/clientIndex/api/v1/index/queryIndexExclusiveOffers - reject-dict'
 """,
     ),
+    (
+        "中国电信（临时 MITM 抓包探针）",
+        """[MITM]
+hostname = %APPEND% appgoadhd.189.cn, appgoadsz.189.cn, appupdates.189.cn
+""",
+        """http:
+  mitm:
+    - "appgoadhd.189.cn"
+    - "appgoadsz.189.cn"
+    - "appupdates.189.cn"
+""",
+    ),
 ]
 
 # Hard-coded MITM denylist: fail closed if any upstream update ever adds these.
