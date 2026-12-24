@@ -1,5 +1,5 @@
 name: iOS 国产 App 去开屏合集
-desc: GitHub Actions 每日自动同步上游并经 MITM 安全白名单审计（22 项国产 App 去开屏与广告平台底座）
+desc: GitHub Actions 每日自动同步上游并经 MITM 安全白名单审计（24 项国产 App 去开屏与广告平台底座）
 category: 🛡️ iOS 去开屏
 rules:
 - DOMAIN-KEYWORD,httpdns,REJECT
@@ -521,6 +521,14 @@ rules:
 - DOMAIN-KEYWORD,iyes.youku.com,REJECT
 - AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
 - DOMAIN-SUFFIX,wxs.qq.com,REJECT
+- DOMAIN,ad.21cn.com,REJECT
+- DOMAIN,ad.k.21cn.com,REJECT
+- DOMAIN,admarket.21cn.com,REJECT
+- DOMAIN,adshows.21cn.com,REJECT
+- IP-CIDR,122.229.8.47/32,REJECT,no-resolve
+- IP-CIDR,122.229.29.89/32,REJECT,no-resolve
+- DOMAIN-SUFFIX,ad.10010.com,REJECT
+- DOMAIN-SUFFIX,smartad.10010.com,REJECT
 - DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
 - DOMAIN-SUFFIX,alibabachengdun.net,DIRECT
 - AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT
@@ -592,6 +600,9 @@ http:
   - pan.baidu.com
   - api.alipan.com
   - member.alipan.com
+  - cloud.189.cn
+  - zt-app.go189.cn
+  - m.client.10010.com
   url-rewrite:
   - (?i)^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ - reject-dict
   - (?i)^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp - reject
@@ -731,6 +742,13 @@ http:
   - (?i)^https://pan\.baidu\.com/recommend/query/list\? - reject-dict
   - ^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders - reject-dict
   - ^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle - reject-dict
+  - ^https?:\/\/cloud\.189\.cn\/include\/splash\/ - reject
+  - ^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation - reject-200
+  - (?i)^https?://m\.client\.10010\.com/mobileService/(activity|customer)/(get_client_adv|get_startadv) - reject-200
+  - (?i)^https?://m\.client\.10010\.com/mobileService/customer/getclientconfig\.htm - reject-dict
+  - (?i)^https?://m\.client\.10010\.com/uniAdmsInterface/(getHomePageAd|getWelcomeAd) - reject-200
+  - (?i)^https?://m\.client\.10010\.com/mobileserviceimportant/customer/querySmartServicekhd\.htm - reject-dict
+  - (?i)^https?://m\.client\.10010\.com/clientIndex/api/v1/index/queryIndexExclusiveOffers - reject-dict
   body-rewrite:
   - (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? response-jq delpaths([["data","adStatementConfig"]])
   - (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? response-jq delpaths([["data","adCustomerRetainArchitecture"]])
@@ -875,6 +893,10 @@ http:
   - (?i)^https://api\.zhihu\.com/people/self$ response-jq delpaths([["vip_info","entrance_new","right_button"]])
   - (?i)^https://api\.zhihu\.com/people/self$ response-jq delpaths([["vip_info","entrance_v2"]])
   - (?i)^https://pan\.baidu\.com/feed/kingkongdistrict\? response-jq .data.data |= map(select(.type != "novel" and .type != "shortplay" and .type != "print" and .type != "job_hunt"))
+  mock:
+  - match: (?i)^https?://m\.client\.10010\.com/mobileService/customer/accountListData\.htm
+    text: '{"imgIndex":"0","adv":{"startup_adv":{"advCntList":[],"buttonList":[]}},"respCode":"0000"}'
+    status-code: 200
   script:
   - match: ^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads
     name: 百度地图广告_24

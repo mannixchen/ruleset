@@ -43,8 +43,8 @@
 
 | 文件 | 用途 | Raw 地址 |
 |---|---|---|
-| `module/ios-cn-adblock.sgmodule` | 仅 iOS Surge，由 GitHub Actions 每日自动拉取上游并经 MITM/脚本安全护栏审计生成的 22 项国产 App 去开屏合集（HTTPDNS/广告平台底座 + 高德/百度地图/滴滴/12306/航旅纵横/去哪儿/淘宝/京东/拼多多/闲鱼/菜鸟/美团/盒马/瑞幸/麦当劳/小红书/微信公众号/知乎/百度网盘/阿里云盘） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/ios-cn-adblock.sgmodule` |
-| `module/ios-cn-adblock.stoverride` | 仅 iOS Stash，由 `scripts/sync_ios_cn_adblock.py` 同步生成的等价 22 项去开屏覆写（`mitm: #!append`） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/ios-cn-adblock.stoverride` |
+| `module/ios-cn-adblock.sgmodule` | 仅 iOS Surge，由 GitHub Actions 每日自动拉取上游并经 MITM/脚本安全护栏审计生成的 24 项国产 App 去开屏合集（HTTPDNS/广告平台底座 + 高德/百度地图/滴滴/12306/航旅纵横/去哪儿/淘宝/京东/拼多多/闲鱼/菜鸟/美团/盒马/瑞幸/麦当劳/小红书/微信公众号/知乎/百度网盘/阿里云盘/中国联通/中国电信） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/ios-cn-adblock.sgmodule` |
+| `module/ios-cn-adblock.stoverride` | 仅 iOS Stash，由 `scripts/sync_ios_cn_adblock.py` 同步生成的等价 24 项去开屏覆写（`mitm: #!append`） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/ios-cn-adblock.stoverride` |
 | `module/block-mac-update.sgmodule` | 跨端（macOS + iOS）屏蔽 Apple 系统 OTA 更新检查与安装包下载（保留原路径兼容旧订阅） | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/block-mac-update.sgmodule` |
 | `module/block-parallels-update.sgmodule` | 仅 macOS，屏蔽 Parallels Desktop 更新检查、安装包下载、推广页与遥测上报 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/block-parallels-update.sgmodule` |
 | `module/icloud-hotspot-guard.sgmodule` | 仅在 iPhone 热点网关 `172.20.10.1` 下拦截 Mac 后台同步大流量 | `https://raw.githubusercontent.com/mannixchen/ruleset/main/module/icloud-hotspot-guard.sgmodule` |

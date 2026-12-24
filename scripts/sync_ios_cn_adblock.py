@@ -27,10 +27,10 @@ MODULE_NAME = "iOS 国产 App 去开屏合集"
 MODULE_DESC_SURGE = (
     "仅限 iOS 启用（GitHub Actions 每日自动同步上游并经安全护栏审计：HTTPDNS/广告平台底座 + "
     "高德/百度地图/滴滴/12306/航旅纵横/去哪儿/淘宝/京东/拼多多/闲鱼/菜鸟/美团/盒马/瑞幸/麦当劳/"
-    "小红书/微信公众号/知乎/百度网盘/阿里云盘；严禁与海外 AI/Google/网银 MITM 混用）"
+    "小红书/微信公众号/知乎/百度网盘/阿里云盘/中国联通/中国电信；严禁与海外 AI/Google/网银 MITM 混用）"
 )
 MODULE_DESC_STASH = (
-    "GitHub Actions 每日自动同步上游并经 MITM 安全白名单审计（22 项国产 App 去开屏与广告平台底座）"
+    "GitHub Actions 每日自动同步上游并经 MITM 安全白名单审计（24 项国产 App 去开屏与广告平台底座）"
 )
 
 # Ordered source list: base blockers first, then audited single-App modules.
@@ -148,6 +148,51 @@ SOURCES: list[tuple[str, str, str]] = [
         "阿里云盘",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partA/AlibabaCloudDrive.sgmodule",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/split/partA/AlibabaCloudDrive.stoverride",
+    ),
+    # --- 运营商 (1 上游 + 1 本地精选清洗) ---
+    (
+        "中国电信",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partZ/ChinaTelecom.sgmodule",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/split/partZ/ChinaTelecom.stoverride",
+    ),
+]
+
+# Locally curated & audited entries (still pass through all MITM and ai_extra validators).
+LOCAL_SOURCES: list[tuple[str, str, str]] = [
+    (
+        "中国联通（精选清洗）",
+        """[Rule]
+DOMAIN-SUFFIX,ad.10010.com,REJECT
+DOMAIN-SUFFIX,smartad.10010.com,REJECT
+
+[Map Local]
+(?i)^https?://m\\.client\\.10010\\.com/mobileService/customer/accountListData\\.htm data-type=text data="{\\"imgIndex\\":\\"0\\",\\"adv\\":{\\"startup_adv\\":{\\"advCntList\\":[],\\"buttonList\\":[]}},\\"respCode\\":\\"0000\\"}" status-code=200 header="Content-Type:application/json"
+(?i)^https?://m\\.client\\.10010\\.com/mobileService/(activity|customer)/(get_client_adv|get_startadv) data-type=tiny-gif status-code=200
+(?i)^https?://m\\.client\\.10010\\.com/mobileService/customer/getclientconfig\\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?://m\\.client\\.10010\\.com/uniAdmsInterface/(getHomePageAd|getWelcomeAd) data-type=tiny-gif status-code=200
+(?i)^https?://m\\.client\\.10010\\.com/mobileserviceimportant/customer/querySmartServicekhd\\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?://m\\.client\\.10010\\.com/clientIndex/api/v1/index/queryIndexExclusiveOffers data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% m.client.10010.com
+""",
+        """rules:
+  - DOMAIN-SUFFIX,ad.10010.com,REJECT
+  - DOMAIN-SUFFIX,smartad.10010.com,REJECT
+http:
+  mitm:
+    - "m.client.10010.com"
+  mock:
+    - match: '(?i)^https?://m\\.client\\.10010\\.com/mobileService/customer/accountListData\\.htm'
+      text: '{"imgIndex":"0","adv":{"startup_adv":{"advCntList":[],"buttonList":[]}},"respCode":"0000"}'
+      status-code: 200
+  url-rewrite:
+    - '(?i)^https?://m\\.client\\.10010\\.com/mobileService/(activity|customer)/(get_client_adv|get_startadv) - reject-200'
+    - '(?i)^https?://m\\.client\\.10010\\.com/mobileService/customer/getclientconfig\\.htm - reject-dict'
+    - '(?i)^https?://m\\.client\\.10010\\.com/uniAdmsInterface/(getHomePageAd|getWelcomeAd) - reject-200'
+    - '(?i)^https?://m\\.client\\.10010\\.com/mobileserviceimportant/customer/querySmartServicekhd\\.htm - reject-dict'
+    - '(?i)^https?://m\\.client\\.10010\\.com/clientIndex/api/v1/index/queryIndexExclusiveOffers - reject-dict'
+""",
     ),
 ]
 
@@ -447,6 +492,8 @@ def build_stoverride(
     seen_url_rewrites: set[str] = set()
     body_rewrites: list[Any] = []
     seen_body_rewrites: set[str] = set()
+    mocks: list[Any] = []
+    seen_mocks: set[str] = set()
     scripts: list[dict[str, Any]] = []
     seen_scripts: set[str] = set()
     providers: dict[str, dict[str, Any]] = {}
@@ -489,6 +536,14 @@ def build_stoverride(
                 seen_body_rewrites.add(key)
                 body_rewrites.append(br)
 
+        for mk in http.get("mock") or []:
+            key = yaml.safe_dump(mk, sort_keys=True, allow_unicode=True)
+            if mentions_stripped_host(key):
+                continue
+            if key not in seen_mocks:
+                seen_mocks.add(key)
+                mocks.append(mk)
+
         local_name_map: dict[str, str] = {}
         for pname, pcfg in (data.get("script-providers") or {}).items():
             if not isinstance(pcfg, dict) or not pcfg.get("url"):
@@ -528,17 +583,21 @@ def build_stoverride(
             seen_rules.add(r)
             rules.append(r)
 
+    http_doc: dict[str, Any] = {
+        "mitm": mitm,
+        "url-rewrite": url_rewrites,
+        "body-rewrite": body_rewrites,
+    }
+    if mocks:
+        http_doc["mock"] = mocks
+    http_doc["script"] = scripts
+
     doc: dict[str, Any] = {
         "name": MODULE_NAME,
         "desc": MODULE_DESC_STASH,
         "category": "🛡️ iOS 去开屏",
         "rules": rules,
-        "http": {
-            "mitm": mitm,
-            "url-rewrite": url_rewrites,
-            "body-rewrite": body_rewrites,
-            "script": scripts,
-        },
+        "http": http_doc,
         "script-providers": providers,
     }
     raw_yaml = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=1000)
@@ -559,8 +618,9 @@ def main() -> int:
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         fetched = list(ex.map(load_source, SOURCES))
 
-    sg_out, sg_scripts, sg_mitm_cnt = build_sgmodule(fetched, ai_domains)
-    st_out, st_scripts, st_mitm_cnt = build_stoverride(fetched, ai_domains)
+    all_modules = fetched + LOCAL_SOURCES
+    sg_out, sg_scripts, sg_mitm_cnt = build_sgmodule(all_modules, ai_domains)
+    st_out, st_scripts, st_mitm_cnt = build_stoverride(all_modules, ai_domains)
 
     all_scripts = sg_scripts | st_scripts
     audit_remote_scripts(all_scripts)
@@ -569,7 +629,7 @@ def main() -> int:
     STOVERRIDE_OUT.write_text(st_out, encoding="utf-8")
 
     print(
-        f"Synced {len(SOURCES)} upstream modules successfully.\n"
+        f"Synced {len(all_modules)} modules ({len(SOURCES)} upstream + {len(LOCAL_SOURCES)} local curated) successfully.\n"
         f"  Surge : {SGMODULE_OUT.relative_to(REPO_ROOT)} ({len(sg_out)} B, {sg_mitm_cnt} MITM hosts, {len(sg_scripts)} scripts)\n"
         f"  Stash : {STOVERRIDE_OUT.relative_to(REPO_ROOT)} ({len(st_out)} B, {st_mitm_cnt} MITM hosts, {len(st_scripts)} scripts)\n"
         f"  Audit : 0 forbidden MITM hosts, 0 ai_extra overlaps, 0 obfuscated JS ({len(all_scripts)} remote scripts checked)"
