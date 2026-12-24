@@ -22,6 +22,7 @@
 | `surge/proxy_yes.list` | 自定义强制走代理的网址域名（含 Jump Desktop 云端 TCP 规则） | `🚀 节点选择` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/proxy_yes.list` |
 | `surge/ai_extra.list` | AI 前置补充（OpenAI/Claude 特性开关防广告误杀、KYC/验证码/支付配套及上游未覆盖 AI 平台，需置于广告拦截前） | `🤖 AI 服务` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/ai_extra.list` |
 | `surge/ai_platforms.list` | 非 Google 纯 AI 平台与专用端点清单（剔除 Google/Gemini/Antigravity、HuggingFace 与 CF 盾/验证码/支付等共享基础设施，可安全用于旁路由网关 AI `REJECT` 隔离） | `REJECT`（隔离规则）/ `🤖 AI 服务` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/ai_platforms.list` |
+| `surge/google_ai.list` | 纯 Google AI 精确服务域（含 Gemini / AI Studio / NotebookLM / Antigravity `aicode` / `jetski-webchannel` / `cloudcode-pa` 等，严禁放宽泛关键字或 `oauth2.googleapis.com`） | `🔍 谷歌服务` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/google_ai.list` |
 | `surge/us_carrier.list` | 美区高敏运营商门户、精准 Wi-Fi Calling ePDG 与 VoIP 通信（Ultra Mobile / T-Mobile `mcc310` / Talkatone，置前于广告拦截且外层加 `no-resolve`，不碰国内 `mcc460`） | `📱 美区通信` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/us_carrier.list` |
 | `surge/tailscale.list` | Tailscale 标准 IPv4 (`100.64.0.0/10`) 与 IPv6 (`fd7a:115c:a1e0::/48`) 网段 | `Home-Tailscale` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/tailscale.list` |
 | `surge/lan_ip.list` | 标准私有局域网、回环与链路本地网段（全量 `no-resolve`，置顶于应用进程规则前且位于 `tailscale.list` 之后） | `DIRECT` | `https://raw.githubusercontent.com/mannixchen/ruleset/main/surge/lan_ip.list` |
@@ -34,7 +35,8 @@
 |---|---|---|
 | `mac/cloud_apps.list` | Google Photos / Drive / OneDrive / Dropbox / MEGA / PikPak / Box / pCloud 客户端进程 | `🏪️ 云盘储存` |
 | `mac/ai_apps.list` | Claude / Claude Code / OpenCode / ChatGPT / Codex 进程 | `🤖 AI 服务` |
-| `mac/google_apps.list` | Antigravity / Gemini 桌面端（遵循“Google 系只走谷歌服务”） | `🔍 谷歌服务` |
+| `mac/google_apps.list` | Antigravity / Gemini 桌面端与 `agy` CLI（遵循“Google 系只走谷歌服务”） | `🔍 谷歌服务` |
+| `mac/utm_apps.list` | UTM 独立美西 AI 虚拟机进程（置顶于云盘/视频规则之前，防截胡造成 Split-IP） | `🇺🇸 Lisa-链式` |
 | `mac/proxy_apps.list` | Spotify / Telegram / Surge 进程 | `🚀 节点选择` |
 | `mac/direct_apps.list` | 钉钉 / 百度网盘 / 网速管家 / 剪映 / 腾讯会议 / 阿里云盘 / 115 / MindMaster 进程 | `DIRECT` |
 | `mac/reject_apps.list` | 搜狗输入法等禁止联网进程 | `REJECT` |
