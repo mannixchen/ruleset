@@ -1,0 +1,2 @@
+# Mac 桌面端：UTM 独立美西 AI 虚拟机（置顶于云盘/视频规则之前，防 S801 截胡造成 Split-IP）
+PROCESS-NAME,/Applications/UTM.app/

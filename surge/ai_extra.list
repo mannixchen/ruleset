@@ -1,29 +1,13 @@
-# AI 服务前置补充与配套域名 (ai_extra.list)
-# 说明：在客户端主配置中排在广告拦截之前，绑定到 AI 服务策略组。
-# 1) 放行 OpenAI / Claude 特性开关与指定的 OpenAI 辅助端点，避免误拦截和出口不一致；
-# 2) 收拢 AI 验证码 / KYC / 支付 / WebRTC 配套域名及上游未覆盖的主流非 Gemini AI 平台，避免落入漏网或触发本地中国 DNS。
-# 约束：仅放非 Google 域名，不干扰 Google / Gemini 规则与 Google 广告拦截。
+# AI 共用伴生基础设施与模型仓库 (ai_extra.list)
+# 说明：仅包含 AI 平台共用的特性开关、验证码、SSO、KYC、支付反欺诈、WebRTC 中继、邮件/遥测与 HuggingFace；
+# 所有纯非 Google AI 平台与官方固定源站 IP 已统一收口至单一真源 surge/ai_platforms.list（零重复维护）。
+# 约束：在客户端主配置中排在广告拦截之前并绑定 AI 服务策略组；严禁放入 Surge [Host] 直连毒化或本机 /etc/resolver。
 
-# Claude / Anthropic 核心域、Artifacts 沙箱域与 Cloudflare 挑战页（显式锚定在广告拦截前，防上游波动或漏网）
-DOMAIN-SUFFIX,claude.ai
-DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,claude.app
-DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN-SUFFIX,claudemcpcontent.com
-DOMAIN-SUFFIX,anthropicusercontent.com
-# Anthropic 官方固定入站 IPv4 段（https://platform.claude.com/docs/en/api/ip-addresses，防内置 DoH / 数字 IP 直连绕过 Fake-IP）
-IP-CIDR,160.79.104.0/23,no-resolve
-IP-CIDR,153.61.224.0/22,no-resolve
-DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,openai.com
-DOMAIN-SUFFIX,oaiusercontent.com
-DOMAIN-SUFFIX,sora.com
+# Cloudflare 挑战页（显式锚定在广告拦截前，防误杀或 Split-IP）
 DOMAIN,challenges.cloudflare.com
 DOMAIN,turnstile.cloudflare.com
 
-# OpenAI / Claude 特性开关（Statsig & GrowthBook Feature Flags，防止被前置广告拦截误杀或掉入漏网）
-DOMAIN-SUFFIX,oaistatsig.com
+# OpenAI / Claude 特性开关（Statsig & GrowthBook Feature Flags）
 DOMAIN-SUFFIX,statsig.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
@@ -32,7 +16,7 @@ DOMAIN-SUFFIX,prodregistryv2.org
 DOMAIN-SUFFIX,beyondwickedmapping.org
 DOMAIN-SUFFIX,growthbook.io
 
-# Claude / OpenAI 辅助端点、邮件追踪链接、前端遥测与客服组件（多服务共用，其他应用访问这些地址也会匹配，前置防 Split-IP 与广告误杀）
+# 辅助端点、邮件追踪链接、前端遥测与客服组件（多服务共用，前置防 Split-IP 与广告误杀）
 # https://help.openai.com/en/articles/9247338
 DOMAIN-SUFFIX,ct.sendgrid.net
 DOMAIN-SUFFIX,customeriomail.com
@@ -71,7 +55,7 @@ DOMAIN-SUFFIX,cardinalcommerce.com
 DOMAIN-SUFFIX,sift.com
 DOMAIN-SUFFIX,siftscience.com
 DOMAIN-SUFFIX,twilio.com
-# Cloudflare Realtime 的共享 STUN/TURN 端点（含官方 FAQ 全部数字 Anycast IPv4，防绕过 DNS 落入 Cloudflare.list），其他应用使用相同端点时也会匹配。
+# Cloudflare Realtime 的共享 STUN/TURN 端点（含官方 FAQ 全部数字 Anycast IPv4，防绕过 DNS 落入 Cloudflare.list）
 DOMAIN,stun.cloudflare.com
 DOMAIN,turn.cloudflare.com
 IP-CIDR,162.159.207.0/32,no-resolve
@@ -82,64 +66,6 @@ DOMAIN-SUFFIX,livekit.io
 DOMAIN-SUFFIX,daily.co
 DOMAIN-SUFFIX,vusercontent.net
 
-# 上游 AI.list 未覆盖的主流非 Gemini AI 平台与开发工具
-DOMAIN-SUFFIX,openrouter.ai
-DOMAIN-SUFFIX,poe.com
-DOMAIN-SUFFIX,windsurf.com
-DOMAIN-SUFFIX,codeium.com
-DOMAIN-SUFFIX,lmarena.ai
-DOMAIN-SUFFIX,arena.ai
-DOMAIN-SUFFIX,manus.im
-DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,udio.com
-DOMAIN-SUFFIX,runwayml.com
-DOMAIN-SUFFIX,lumalabs.ai
-DOMAIN-SUFFIX,replicate.com
-DOMAIN-SUFFIX,together.ai
-DOMAIN-SUFFIX,fireworks.ai
-DOMAIN-SUFFIX,v0.dev
-DOMAIN-SUFFIX,lovable.dev
-DOMAIN-SUFFIX,bolt.new
-DOMAIN-SUFFIX,devin.ai
-DOMAIN-SUFFIX,augmentcode.com
-DOMAIN-SUFFIX,cohere.com
-DOMAIN-SUFFIX,character.ai
-DOMAIN-SUFFIX,ideogram.ai
-DOMAIN-SUFFIX,civitai.com
-DOMAIN-SUFFIX,elevenlabs.io
-DOMAIN-SUFFIX,suno.com
-DOMAIN-SUFFIX,midjourney.com
+# 开源模型仓库（与网关 AI 拦截分离，保留按需访问）
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,hf.co
-DOMAIN-SUFFIX,groq.com
-DOMAIN-SUFFIX,githubcopilot.com
-DOMAIN,copilot.github.com
-DOMAIN-SUFFIX,cursor-cdn.com
-DOMAIN-SUFFIX,v0.app
-DOMAIN-SUFFIX,lovable.app
-DOMAIN-SUFFIX,replit.com
-DOMAIN-SUFFIX,cognition.ai
-DOMAIN-SUFFIX,factory.ai
-DOMAIN-SUFFIX,ampcode.com
-DOMAIN-SUFFIX,kiro.dev
-DOMAIN-SUFFIX,trae.ai
-DOMAIN-SUFFIX,opencode.ai
-DOMAIN-SUFFIX,cline.bot
-DOMAIN-SUFFIX,roo.dev
-DOMAIN-SUFFIX,kilo.ai
-DOMAIN-SUFFIX,exa.ai
-DOMAIN-SUFFIX,cerebras.ai
-DOMAIN-SUFFIX,sambanova.ai
-DOMAIN-SUFFIX,fal.ai
-DOMAIN-SUFFIX,fal.media
-DOMAIN-SUFFIX,suno.ai
-DOMAIN-SUFFIX,pika.art
-DOMAIN-SUFFIX,blackforestlabs.ai
-DOMAIN-SUFFIX,bfl.ai
-DOMAIN-SUFFIX,heygen.com
-DOMAIN-SUFFIX,gamma.app
-DOMAIN-SUFFIX,napkin.ai
-DOMAIN-SUFFIX,genspark.ai
-DOMAIN-SUFFIX,felo.ai
-DOMAIN-SUFFIX,you.com
-DOMAIN-SUFFIX,phind.com

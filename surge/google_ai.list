@@ -1,0 +1,12 @@
+# Google AI 精确服务域 (google_ai.list)
+# 说明：仅包含纯 Google AI 精确域名，严禁写入宽泛关键字（如 colab）或通用 Google 基础设施（如 apis.google.com）。
+# 与 google_auth.list 及 ai_platforms.list 共同构成 Surge 顶层规则、[Host] 直连毒化及本机 /etc/resolver 的单一真源。
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,ai.google.dev
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,labs.google
