@@ -3,14 +3,14 @@
 # HuggingFace 与全网共用基础设施（Cloudflare 盾/验证码/支付/通用登录/错误上报），
 # 可安全用于旁路由网关 AI 拦截 (REJECT) 或独立 AI 分流，避免误杀普通网站与容器模型下载。
 
-# Anthropic / Claude 核心域、关键字与官方固定入站 IPv4/IPv6 段
-DOMAIN-KEYWORD,anthropic
-DOMAIN-KEYWORD,claude
+# Anthropic / Claude 核心精确域与官方固定入站 IPv4/IPv6 段（禁用宽泛 KEYWORD 防测分/野生站套取独享 IP）
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.codes
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.ai
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN-SUFFIX,anthropicusercontent.com
