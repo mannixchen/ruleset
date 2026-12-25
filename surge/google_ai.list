@@ -19,3 +19,5 @@ DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
 DOMAIN-SUFFIX,geminiweb-pa.clients.google.com
 DOMAIN-SUFFIX,geminiweb-pa.clients6.google.com
 DOMAIN-SUFFIX,generativeai.google
+# Google WebRTC TURN 中继凭据服务（Antigravity Remote Control 跨网打洞必用，防 iOS 漏入 FINAL 造成 Split-IP 与 5G DNS 超时）
+DOMAIN-SUFFIX,turns.goog

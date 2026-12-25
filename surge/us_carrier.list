@@ -30,3 +30,18 @@ DOMAIN-SUFFIX,versaconnects.io
 DOMAIN-SUFFIX,talkatone.com
 DOMAIN-SUFFIX,tktn.be
 DOMAIN-SUFFIX,tktn.at
+
+# 美区 PayPal 全链路、Venmo、ThreatMetrix 设备指纹与美区网银关联（Plaid / Yodlee / Finicity）
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypalobjects.com
+DOMAIN-SUFFIX,paypal.me
+DOMAIN-SUFFIX,paypal-mktg.com
+DOMAIN-SUFFIX,paypal-communication.com
+DOMAIN-SUFFIX,paypalsurveys.com
+DOMAIN-SUFFIX,venmo.com
+DOMAIN-SUFFIX,braintree.com
+DOMAIN-SUFFIX,braintreepayments.com
+DOMAIN-SUFFIX,online-metrix.net
+DOMAIN-SUFFIX,plaid.com
+DOMAIN-SUFFIX,yodlee.com
+DOMAIN-SUFFIX,finicity.com
