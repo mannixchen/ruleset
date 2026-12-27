@@ -4,8 +4,8 @@
 # 约束：在客户端主配置中排在广告拦截之前并绑定 AI 服务策略组；严禁放入 Surge [Host] 直连毒化或本机 /etc/resolver。
 
 # Cloudflare 挑战页（显式锚定在广告拦截前，防误杀或 Split-IP）
-DOMAIN,challenges.cloudflare.com
-DOMAIN,turnstile.cloudflare.com
+DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,turnstile.cloudflare.com
 
 # OpenAI / Claude 特性开关（Statsig & GrowthBook Feature Flags）
 DOMAIN-SUFFIX,statsig.com
