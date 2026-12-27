@@ -5,3 +5,5 @@ DOMAIN,pc-api.wondershare.cc
 # Apple iCloud Private Relay 官方 Canary 域名（阻断后系统自动禁用专用代理防 Split-IP，不影响正常 iCloud）
 DOMAIN,mask.icloud.com
 DOMAIN,mask-h2.icloud.com
+# 「来点电」等微信小程序第三方广告变现 SDK（上海趣实现）
+DOMAIN-SUFFIX,yidianlingyi.cn
