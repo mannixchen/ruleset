@@ -7,8 +7,6 @@ DOMAIN-SUFFIX,1lou.me
 DOMAIN-SUFFIX,86gamestore.com
 DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,v2ex.co
-DOMAIN-SUFFIX,linux.do
-DOMAIN-SUFFIX,nodeseek.com
 
 # 开发、工具与文档
 AND,((DOMAIN-SUFFIX,jumpdesktop.com), (PROTOCOL,TCP))

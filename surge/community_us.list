@@ -1,0 +1,3 @@
+# 海外强 Cloudflare / 登录态社区（走 🇺🇸 美国专线 S1~S3，避开 S801 储存节点与欧日跨洲跳 IP 导致 cf_clearance 失效）
+DOMAIN-SUFFIX,nodeseek.com
+DOMAIN-SUFFIX,linux.do
