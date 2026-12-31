@@ -525,6 +525,12 @@ rules:
 - DOMAIN-SUFFIX,smartad.10010.com,REJECT
 - DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
 - DOMAIN-SUFFIX,alibabachengdun.net,DIRECT
+- DOMAIN,log.snssdk.com,DIRECT
+- DOMAIN,ib.snssdk.com,DIRECT
+- DOMAIN,mssdk.bytedance.com,DIRECT
+- DOMAIN,auth.wosms.cn,DIRECT
+- DOMAIN,enrichgw.10010.com,DIRECT
+- DOMAIN-SUFFIX,id6.me,DIRECT
 - AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT
 http:
   mitm: #!append

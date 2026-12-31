@@ -261,6 +261,15 @@ EXTRA_SURGE_RULES: list[tuple[str, list[str]]] = [
             # adblockloonlite.list 误杀阿里橙盾风控签名网关并触发 REJECT-DROP，导致高德打车等页面提示「网络不畅」
             "DOMAIN-SUFFIX,alibabachengdun.com,DIRECT",
             "DOMAIN-SUFFIX,alibabachengdun.net,DIRECT",
+            # adblockloonlite.list + BanProgramAD.list 误杀字节设备注册（device_register）、核心账号与风控签名域，
+            # 导致抖省省/抖音系冷启动首页一直 loading 且登录提示「系统繁忙」
+            "DOMAIN,log.snssdk.com,DIRECT",
+            "DOMAIN,ib.snssdk.com,DIRECT",
+            "DOMAIN,mssdk.bytedance.com,DIRECT",
+            # 三大运营商本机号码一键登录/校验网关（联通曾被上游 adblockloonlite.list 误杀，电信 id6.me 仍被拦截）
+            "DOMAIN,auth.wosms.cn,DIRECT",
+            "DOMAIN,enrichgw.10010.com,DIRECT",
+            "DOMAIN-SUFFIX,id6.me,DIRECT",
         ],
     ),
     (
@@ -275,6 +284,12 @@ EXTRA_SURGE_RULES: list[tuple[str, list[str]]] = [
 EXTRA_STASH_RULES: list[str] = [
     "DOMAIN-SUFFIX,alibabachengdun.com,DIRECT",
     "DOMAIN-SUFFIX,alibabachengdun.net,DIRECT",
+    "DOMAIN,log.snssdk.com,DIRECT",
+    "DOMAIN,ib.snssdk.com,DIRECT",
+    "DOMAIN,mssdk.bytedance.com,DIRECT",
+    "DOMAIN,auth.wosms.cn,DIRECT",
+    "DOMAIN,enrichgw.10010.com,DIRECT",
+    "DOMAIN-SUFFIX,id6.me,DIRECT",
     "AND,((DOMAIN,api.m.jd.com),(PROTOCOL,UDP)),REJECT",
 ]
 
